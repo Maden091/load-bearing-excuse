@@ -1,18 +1,19 @@
-#!/usr/bin/env python3
-"""Load-Bearing Excuse: The One-Line Contest entry."""
+"""Load-Bearing Excuse: The One-Line... (v2)."""
 
 EXCUSE = (
-    "I kept the 3-second retry sleep in auth because removing it warms "
-    "the cache faster than the billing cron expects."
+    "The whole building's elevators stop working whenever someone deletes "
+    "the extra comma in my bio."
 )
 
 
-def main() -> None:
+def main() -> int:
+    """Print the single load-bearing excuse line to stdout."""
     line = EXCUSE.strip()
-    if not line or "\n" in line or len(line) >= 140:
-        raise ValueError("Excuse must be a single non-empty line under 140 characters.")
+    if not line or "\n" in line:
+        raise ValueError("Excuse must be a single non-empty line.")
     print(line)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
